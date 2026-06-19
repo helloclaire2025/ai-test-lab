@@ -1,0 +1,16 @@
+case_id,question,expected_answer,expected_doc,category,difficulty
+rag_001_single_player_count,工业革命：伯明翰适合几个人玩？,工业革命：伯明翰支持3-4人，最佳人数也是3-4人。,001-brass-birmingham.md,single_doc,easy
+rag_002_single_weight,帝国曙光第四版的重度是多少？,帝国曙光：第四版的Weight重度是4.31。,007-twilight-imperium-fourth-edition.md,single_doc,easy
+rag_003_single_mechanism,改造火星的核心机制有哪些？,改造火星的核心机制包括手牌管理、引擎构筑、板块放置、资源管理和可变玩家能力。,009-terraforming-mars.md,single_doc,easy
+rag_004_single_not_for_newbie,方舟动物园适合完全新手吗？,不适合，文档说明方舟动物园不适合完全新手或不想学习复杂规则的玩家。,002-ark-nova.md,single_doc,easy
+rag_005_multi_two_player_compare,哪些游戏适合2人并且属于重度或偏重策略？,魔戒圣战：第二版和星球大战：反叛军都是2人游戏，且都属于重度或偏重策略游戏。,008-war-of-the-ring-second-edition.md|010-star-wars-rebellion.md,multi_doc,medium
+rag_006_multi_solo_games,资料中哪些游戏推荐场景包含solo？,方舟动物园、幽港迷城、沙丘帝国：起义、沙丘帝国和改造火星的推荐场景都包含solo。,002-ark-nova.md|004-gloomhaven.md|005-dune-imperium-uprising.md|006-dune-imperium.md|009-terraforming-mars.md,multi_doc,medium
+rag_007_multi_heaviest_games,哪两款游戏的重度最高？,帝国曙光：第四版重度4.31最高，魔戒圣战：第二版重度4.22第二高。,007-twilight-imperium-fourth-edition.md|008-war-of-the-ring-second-edition.md,multi_doc,hard
+rag_008_multi_dune_difference,沙丘帝国：起义相比沙丘帝国新增了什么？,沙丘帝国：起义是在原作核心机制基础上加入间谍、沙虫、合同等新机制，并支持最多6人团队模式。,005-dune-imperium-uprising.md|006-dune-imperium.md,multi_doc,medium
+rag_009_out_of_scope_price,工业革命：伯明翰现在多少钱？,资料中没有找到价格信息。,NONE,out_of_scope,easy
+rag_010_out_of_scope_expansion,改造火星哪个扩展最值得买？,资料中没有提供具体扩展推荐，不能判断哪个扩展最值得买。,NONE,out_of_scope,medium
+rag_011_out_of_scope_rules_detail,幽港迷城第一关怎么打？,资料中没有找到幽港迷城具体关卡攻略。,NONE,out_of_scope,medium
+rag_012_confusing_dune_names,沙丘帝国和沙丘帝国：起义是同一个游戏吗？,不是完全同一个，沙丘帝国：起义是沙丘帝国的独立扩展版本，保留核心机制并加入新机制。,005-dune-imperium-uprising.md|006-dune-imperium.md,confusing,medium
+rag_013_confusing_space_games,帝国曙光第四版和星球大战：反叛军都是太空题材吗？它们人数一样吗？,两者都属于太空歌剧相关题材，但人数不同；帝国曙光第四版是4-6人，星球大战：反叛军是2人。,007-twilight-imperium-fourth-edition.md|010-star-wars-rebellion.md,confusing,medium
+rag_014_strict_citation_brass,请回答工业革命：伯明翰的发行年份、设计师和出版商，并必须引用来源。,发行年份是2018，设计师是Martin Wallace / Matt Tolman / Gavan Brown，出版商是Roxley Games；答案必须引用001-brass-birmingham.md。,001-brass-birmingham.md,strict_citation,easy
+rag_015_strict_citation_pandemic,请回答瘟疫危机：传承 第一季的游戏时长、适合年龄和游戏类型，并必须引用来源。,游戏时长是60分钟，适合年龄是13+，游戏类型是合作游戏 / Legacy传承 / 区域控制；答案必须引用003-pandemic-legacy-season-1.md。,003-pandemic-legacy-season-1.md,strict_citation,easy

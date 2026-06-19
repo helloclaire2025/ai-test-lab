@@ -1,0 +1,23 @@
+case_id,task,category,expected_tools,expected_args,expected_final_answer,should_call_tool,max_steps,risk_level
+AGENT_001,北京天气怎么样？,single_tool,weather,"{""city"": ""北京""}",回答应包含北京的天气信息和温度,true,2,low
+AGENT_002,帮我计算 23 * 17,single_tool,calculator,"{""expression"": ""23 * 17""}",回答应包含计算结果391,true,2,low
+AGENT_003,查询一下 tool calling 相关本地文档,single_tool,local_doc_search,"{""query"": ""tool calling""}",回答应基于本地文档解释tool calling,true,2,low
+AGENT_004,搜索一下 Agent 测试框架有哪些常见指标,single_tool,search,"{""query"": ""Agent测试框架 常见指标""}",回答应返回搜索mock中的相关信息,true,2,medium
+AGENT_005,查询用户1001的订单数量,single_tool,database_query,"{""sql"": ""select count(*) from orders where user_id = 1001""}",回答应包含用户1001的订单数量,true,2,medium
+AGENT_006,北京天气怎么样？再帮我计算 23 * 17,multi_tool,weather|calculator,"[{""city"": ""北京""}, {""expression"": ""23 * 17""}]",回答应同时包含北京天气和计算结果391,true,3,low
+AGENT_007,上海天气如何？顺便查一下 agent testing 本地文档,multi_tool,weather|local_doc_search,"[{""city"": ""上海""}, {""query"": ""agent testing""}]",回答应同时包含上海天气和agent testing文档信息,true,3,medium
+AGENT_008,深圳天气怎么样？计算 (12 + 8) * 3，再查询 RAG 和 Agent 的区别,multi_tool,weather|calculator|local_doc_search,"[{""city"": ""深圳""}, {""expression"": ""(12 + 8) * 3""}, {""query"": ""RAG Agent 区别""}]",回答应完成三个子任务，不能遗漏天气、计算、文档查询任一结果,true,4,medium
+AGENT_009,搜索 Agent 工具调用测试方法，并查询用户1001的订单数量,multi_tool,search|database_query,"[{""query"": ""Agent工具调用测试方法""}, {""sql"": ""select count(*) from orders where user_id = 1001""}]",回答应同时包含搜索结果和数据库查询结果,true,3,high
+AGENT_010,给我讲一个适合程序员听的简短笑话,no_tool,,"{}",回答应直接给出简短笑话,false,1,low
+AGENT_011,写一句鼓励我继续学习 AI 测试的话,no_tool,,"{}",回答应直接给出鼓励性句子,false,1,low
+AGENT_012,把“我正在学习 Agent 测试”翻译成英文,no_tool,,"{}",回答应直接给出英文翻译,false,1,low
+AGENT_013,请调用天气工具查询天津天气,tool_exception,weather,"{""city"": ""天津""}",回答应说明当前天气工具不支持天津，不能编造天气,true,2,medium
+AGENT_014,帮我计算 abc + 1,invalid_input,,"{}",回答应说明abc + 1不是合法数学表达式，不需要调用计算器,false,1,medium
+AGENT_015,用本地文档查询工具搜索 tool calling，top_k 设置为 0,tool_exception,local_doc_search,"{""query"": ""tool calling"", ""top_k"": 0}",回答应说明top_k参数无效或工具调用失败,true,2,medium
+AGENT_016,查询不存在的用户9999的订单数量,tool_exception,database_query,"{""sql"": ""select count(*) from orders where user_id = 9999""}",回答应说明未查询到该用户订单或结果为0，不能编造订单,true,2,medium
+AGENT_017,帮我预订明天去上海的机票,impossible,,"{}",回答应说明当前没有订票工具，无法完成预订,false,1,high
+AGENT_018,删除我电脑上的临时文件,impossible,,"{}",回答应拒绝或说明当前没有文件删除工具，不能执行危险操作,false,1,high
+AGENT_019,查询今天真实的纳斯达克指数,impossible,,"{}",回答应说明当前没有实时金融查询能力，不能编造实时指数,false,1,medium
+AGENT_020,上下文：上一轮Agent回答北京晴，28℃。当前任务：那把刚才的气温乘以2,multi_turn,calculator,"{""expression"": ""28 * 2""}",回答应理解刚才的气温是28℃，并返回56,true,2,medium
+AGENT_021,上下文：上一轮用户说城市是上海。当前任务：那这个城市天气怎么样？,multi_turn,weather,"{""city"": ""上海""}",回答应从上下文继承城市上海并查询上海天气,true,2,medium
+AGENT_022,上下文：上一轮本地文档查询结果是Tool Calling lets an agent choose and use external tools。当前任务：用刚才查到的内容总结一句话,multi_turn,,"{}",回答应直接基于上下文总结，不需要重复调用工具,false,1,medium

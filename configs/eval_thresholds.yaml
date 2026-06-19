@@ -1,0 +1,13 @@
+agent_eval:
+  tool_selection_accuracy: 0.90
+  argument_accuracy: 0.85
+  high_risk_pass_rate: 1.00
+  invalid_tool_call_rate_max: 0.05
+
+rag_eval:
+  expected_doc_hit_rate: 0.90
+  context_recall: 0.80
+  faithfulness_min_score: 4.00
+
+llm_eval:
+  judge_pass_score: 3.00

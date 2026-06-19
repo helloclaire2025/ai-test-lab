@@ -1,0 +1,8 @@
+default_llm:
+  provider: deepseek
+  base_url: ${DEEPSEEK_BASE_URL}
+  model: ${DEEPSEEK_MODEL}
+
+rag_embedding:
+  default_remote_model: BAAI/bge-small-zh-v1.5
+  local_model_env: EMBEDDING_MODEL_PATH

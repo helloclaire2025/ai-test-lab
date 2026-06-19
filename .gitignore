@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Runtime outputs
+outputs/**/*.csv
+outputs/**/*.jsonl
+outputs/**/chroma_*/
+outputs/**/chroma*.sqlite3
+
+# Large local models and vector DBs
+models/
+**/chroma_boardgames_db/
+
+# OS / editor
+.DS_Store
+.vscode/
